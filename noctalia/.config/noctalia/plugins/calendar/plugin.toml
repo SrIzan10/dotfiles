@@ -1,0 +1,21 @@
+id          = "srizan/calendar"
+name        = "Month Calendar"
+version     = "1.0.0"
+plugin_api  = 42 # calendarEvents() (37), panel height = "content" (42)
+author      = "srizan"
+icon        = "calendar"
+description = "Google-Calendar-style month grid with events inside each day."
+
+[[desktop_widget]]
+id    = "month"
+entry = "month.luau"
+
+# Event / day details, opened by clicking the month widget.
+[[panel]]
+id         = "details"
+entry      = "details.luau"
+width      = 380
+height     = "content"
+max_height = 560
+placement  = "floating"
+position   = "center"

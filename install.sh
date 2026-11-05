@@ -45,6 +45,8 @@ is_ours() {
 for pkg in "${PACKAGES[@]}"; do
     pkgdir="$REPO/$pkg"
     [[ -d "$pkgdir" ]] || { echo "skipping $pkg: no such package" >&2; continue; }
+    # system packages (e.g. ly) have their own install.sh
+    [[ -d "$pkgdir/.config" ]] || { echo "skipping $pkg: not a home package, see $pkg/install.sh" >&2; continue; }
     echo "==> $pkg"
     moved=()
 

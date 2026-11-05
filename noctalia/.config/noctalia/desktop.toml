@@ -1,0 +1,43 @@
+# Desktop widgets + the calendar feed they read from.
+# Noctalia deep-merges every ~/.config/noctalia/*.toml, so this lives on its own.
+
+[calendar]
+enabled           = true
+refresh_minutes   = 10
+event_date_format = "%a %d %b" # same shape as the bar clock
+event_time_format = "%H:%M"
+
+[calendar.account.wacals]
+type       = "ics"
+name       = "wacals"
+server_url = "https://wacals.srizan.dev/calendar.ics"
+color      = "primary"
+
+# Local plugins live next to this file (plugins/<name>/plugin.toml).
+[[plugins.source]]
+name     = "dotfiles"
+kind     = "path"
+location = "~/.config/noctalia/plugins"
+enabled  = true
+
+[plugins]
+enabled = ["srizan/calendar"]
+
+[desktop_widgets]
+enabled      = true
+widget_order = ["calendar_main"]
+
+# Google-Calendar-style month grid (plugins/calendar). Flat and square like
+# the bar: no radius, no shadow, palette roles so it follows the wallpaper.
+[desktop_widgets.widget.calendar_main]
+type   = "srizan/calendar:month"
+output = "eDP-1"
+cx     = 1570.0
+cy     = 270.0
+
+[desktop_widgets.widget.calendar_main.settings]
+background           = true
+background_color     = "surface"
+background_opacity   = 0.85
+background_radius    = 0.0
+background_padding   = 12.0

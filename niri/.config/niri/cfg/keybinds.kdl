@@ -16,6 +16,7 @@ binds {
     Mod+Alt+Space                       hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
     Mod+Escape                          hotkey-overlay-title="Session Menu" { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Ctrl+E                          hotkey-overlay-title="Emoji Picker" { spawn-sh "noctalia msg panel-toggle launcher /emo"; }
+    Mod+Ctrl+V                          hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Ctrl+Space                      hotkey-overlay-title="Wallpaper Selector" { spawn-sh "noctalia msg panel-toggle wallpaper"; }
     Mod+Ctrl+Shift+Space                hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
     Mod+Ctrl+Alt+Space                  hotkey-overlay-title="Toggle Bar" { spawn-sh "noctalia msg bar-toggle"; }

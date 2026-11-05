@@ -7,3 +7,5 @@ Managed with GNU Stow. Each top-level folder is a package mirroring `$HOME`.
 
 Preview first with `stow -n -v -t ~ <packages>`.
 Remove a package with `stow -D -t ~ <package>`.
+
+`ly` (login screen) lives in `/etc`, so it isn't stowed: run `ly/install.sh`.
