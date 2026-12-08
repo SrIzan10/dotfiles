@@ -14,7 +14,7 @@
     // into a frosted look. Only the active window per workspace stays solid.
     window-rule {
         match is-active=false
-        opacity 0.93
+        opacity 0.97
     }
 
     // Floating Noctalia settings window.
