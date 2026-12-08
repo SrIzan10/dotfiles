@@ -1,0 +1,16 @@
+# Layout and chrome for lazygit. Colours stay in config.yml, which noctalia's
+# lazygit community template rewrites on every wallpaper change; fish merges
+# the two with LG_CONFIG_FILE=config.yml,style.yml (this file wins).
+gui:
+  border: single              # square, like every other surface
+  nerdFontsVersion: "3"       # file and branch icons (Martian is a nerd font)
+  showRandomTip: false
+  showCommandLog: false       # toggle with @ when you need it
+  showBottomLine: false       # keybinding hints live behind ?
+  showPanelJumps: false       # drop the [1] [2] labels from panel titles
+  showListFooter: false
+  expandFocusedSidePanel: true
+  sidePanelWidth: 0.30
+  commitGraphStyle: auto
+  showDivergenceFromBaseBranch: arrowAndNumber
+  filterMode: fuzzy

@@ -1,0 +1,5 @@
+# "ansi" uses the terminal's 16 colours, which noctalia keeps in sync with
+# the wallpaper. Plain gutter: just line numbers and git change marks.
+--theme=ansi
+--style=numbers,changes,header-filename
+--italic-text=always

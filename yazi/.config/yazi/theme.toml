@@ -1,0 +1,18 @@
+# Square everything off: the stock theme uses rounded powerline caps on the
+# tabs and status bar, which clash with the flat, square desktop. Colours are
+# left to the 16 ANSI slots (noctalia keeps those in sync with the wallpaper).
+
+[tabs]
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[status]
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+[indicator]
+padding = { open = "", close = "" }
+
+[mgr]
+border_symbol = "│"
+border_style  = { fg = "darkgray" }
