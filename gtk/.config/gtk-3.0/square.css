@@ -1,0 +1,10 @@
+/* Square corners for GTK apps, to match niri (geometry-corner-radius 0) and
+   noctalia (corner_radius_scale 0). niri clips windows to a plain rectangle,
+   so an app's own rounded corners would otherwise show the wallpaper. */
+window, window.csd, window.solid-csd, decoration, decoration-overlay,
+headerbar, .titlebar, tooltip, .tooltip,
+menu, .menu, .context-menu, popover > contents, popover > arrow,
+.card, dialog, messagedialog, .dialog-action-area,
+entry, button, spinbutton, combobox, dropdown, scrollbar slider {
+    border-radius: 0;
+}
