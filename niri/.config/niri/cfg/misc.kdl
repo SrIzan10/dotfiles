@@ -29,6 +29,13 @@
         honor-xdg-activation-with-invalid-serial
     }
 
+    // Flat overview, same as the bar: no drop shadow under the workspaces.
+    overview {
+        workspace-shadow {
+            off
+        }
+    }
+
     hotkey-overlay {
        skip-at-startup
     }

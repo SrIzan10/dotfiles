@@ -10,6 +10,13 @@
         }
     }
 
+    // Unfocused windows sink back a little; the blur behind them turns that
+    // into a frosted look. Only the active window per workspace stays solid.
+    window-rule {
+        match is-active=false
+        opacity 0.93
+    }
+
     // Floating Noctalia settings window.
     window-rule {
         match app-id="dev.noctalia.Noctalia"

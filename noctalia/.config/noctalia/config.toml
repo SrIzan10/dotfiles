@@ -51,3 +51,9 @@ output_path = "~/.config/strata/themes/noctalia.toml"
 [theme.templates.user.obsidian-brain]
 input_path  = "~/Documents/brain/_system/noctalia-template.css"
 output_path = "~/Documents/brain/.obsidian/snippets/noctalia.css"
+
+# niri: focused-window border as a screen-wide primary -> tertiary gradient.
+# Output is gitignored and included (optional=true) at the end of config.kdl.
+[theme.templates.user.niri_accent]
+input_path  = "~/.config/noctalia/templates/niri-accent.kdl"
+output_path = "~/.config/niri/accent.kdl"
