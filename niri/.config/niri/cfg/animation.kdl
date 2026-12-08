@@ -1,17 +1,89 @@
-    // Short, linear-feeling animations: no springs, no bounce
+    // Short, linear-feeling animations: no springs, no bounce.
+    //
+    // Windows open and close as a Bayer-dithered "fat pixel" dissolve that
+    // sweeps top to bottom, the same 8x8 ordered dither the lock screen
+    // backdrop uses (noctalia/scripts/lock-backdrop.py), so the whole desktop
+    // shares one retro vocabulary. The cells right on the dissolve edge flash
+    // brighter for a frame or two, like phosphor catching up.
     animations {
         workspace-switch {
             duration-ms 120
             curve "ease-out-cubic"
         }
+
         window-open {
-            duration-ms 100
-            curve "ease-out-cubic"
+            duration-ms 210
+            curve "ease-out-quad"
+            custom-shader r"
+                // ordered dither threshold in [0, 1), 8x8 Bayer matrix
+                float bayer2(vec2 a) {
+                    a = floor(a);
+                    return fract(a.x / 2.0 + a.y * a.y * 0.75);
+                }
+                float bayer8(vec2 a) {
+                    return bayer2(0.25 * a) * 0.0625 + bayer2(0.5 * a) * 0.25 + bayer2(a);
+                }
+
+                vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+                    float p = niri_clamped_progress;
+
+                    // tiny settle-in from 97%: reads as motion, costs nothing
+                    float s = mix(0.97, 1.0, p);
+                    vec3 c = vec3((coords_geo.xy - 0.5) / s + 0.5, 1.0);
+                    if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0)
+                        return vec4(0.0);
+
+                    // 8 px fat pixels; threshold = dither + a top-down sweep
+                    vec2 cell = floor(c.xy * size_geo.xy / 8.0);
+                    float th = bayer8(cell) * 0.65 + c.y * 0.35;
+                    float edge = p * 1.3 - th;
+                    if (edge < 0.0)
+                        return vec4(0.0);
+
+                    vec4 color = texture2D(niri_tex, (niri_geo_to_tex * c).st);
+                    // phosphor fringe (premultiplied alpha: lift rgb toward a)
+                    if (edge < 0.14)
+                        color.rgb = mix(color.rgb, vec3(color.a), 0.45);
+                    return color;
+                }
+            "
         }
+
         window-close {
-            duration-ms 100
-            curve "ease-out-cubic"
+            duration-ms 170
+            curve "ease-out-quad"
+            custom-shader r"
+                float bayer2(vec2 a) {
+                    a = floor(a);
+                    return fract(a.x / 2.0 + a.y * a.y * 0.75);
+                }
+                float bayer8(vec2 a) {
+                    return bayer2(0.25 * a) * 0.0625 + bayer2(0.5 * a) * 0.25 + bayer2(a);
+                }
+
+                vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+                    float p = 1.0 - niri_clamped_progress;
+
+                    float s = mix(0.97, 1.0, p);
+                    vec3 c = vec3((coords_geo.xy - 0.5) / s + 0.5, 1.0);
+                    if (c.x < 0.0 || c.x > 1.0 || c.y < 0.0 || c.y > 1.0)
+                        return vec4(0.0);
+
+                    // dissolves bottom-up: the reverse of opening
+                    vec2 cell = floor(c.xy * size_geo.xy / 8.0);
+                    float th = bayer8(cell) * 0.65 + (1.0 - c.y) * 0.35;
+                    float edge = p * 1.3 - th;
+                    if (edge < 0.0)
+                        return vec4(0.0);
+
+                    vec4 color = texture2D(niri_tex, (niri_geo_to_tex * c).st);
+                    if (edge < 0.14)
+                        color.rgb = mix(color.rgb, vec3(color.a), 0.45);
+                    return color;
+                }
+            "
         }
+
         horizontal-view-movement {
             duration-ms 120
             curve "ease-out-cubic"
