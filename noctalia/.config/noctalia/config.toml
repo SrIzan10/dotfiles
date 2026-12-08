@@ -34,3 +34,20 @@ tooltip_format = "{:%A, %B %d, %Y}"
 
 [lockscreen]
 allow_empty_password = true # Enter on an empty field triggers face unlock (howdy)
+
+# Live-recolor open terminals (foot can't reload its config) via OSC sequences.
+# https://docs.noctalia.dev/noctalia/v5.4.1/theming/app-theming/
+[theme.templates.user.terminal-sequences]
+input_path  = "~/.config/noctalia/templates/terminal-sequences"
+output_path = "~/.cache/terminal-sequences"
+post_hook   = "tee /dev/pts/[0-9]* < ~/.cache/terminal-sequences >/dev/null 2>&1 || true"
+
+# Strata file manager: custom theme file it watches and live-reloads.
+[theme.templates.user.strata]
+input_path  = "~/.config/noctalia/templates/strata-theme.toml"
+output_path = "~/.config/strata/themes/noctalia.toml"
+
+# Obsidian "brain" vault: wallpaper colours -> CSS snippet (Obsidian live-reloads snippets).
+[theme.templates.user.obsidian-brain]
+input_path  = "~/Documents/brain/_system/noctalia-template.css"
+output_path = "~/Documents/brain/.obsidian/snippets/noctalia.css"

@@ -9,3 +9,4 @@ Preview first with `stow -n -v -t ~ <packages>`.
 Remove a package with `stow -D -t ~ <package>`.
 
 `ly` (login screen) lives in `/etc`, so it isn't stowed: run `ly/install.sh`.
+`pam` (lock screen / tty login: typed password skips howdy, empty Enter uses it) also lives in `/etc`: run `pam/install.sh`.
