@@ -17,12 +17,12 @@ Square, flat, compact (14" panel: nothing spends pixels on decoration).
 Colours come from the wallpaper via noctalia; everything else either reads
 the 16 ANSI slots noctalia keeps in sync, or is a noctalia user template.
 
-- **niri**: windows open/close as a Bayer-dithered fat-pixel dissolve
+- **niri**: windows close as a Bayer-dithered fat-pixel dissolve
   (`cfg/animation.kdl`), same dither as the lock screen. Focused border is a
   screen-wide primary→tertiary gradient, unfocused windows go slightly
   frosted.
-- **noctalia**: shell font is MartianMono NF Cond, panels are glass over
-  niri's blur, bar icons peek their values on hover.
+- **noctalia**: panels are glass over niri's blur, bar icons peek their
+  values on hover.
 - **foot**: condensed Martian (~17% more columns). fish has a transient
   starship prompt; fzf, bat (also the man pager), yazi, lazygit, btop all
   squared off and on the palette.

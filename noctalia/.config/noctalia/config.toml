@@ -2,9 +2,6 @@
 polkit_agent = true
 corner_radius_scale = 0 # square corners everywhere
 popup_shadows = false
-# Condensed cut of the terminal font: the whole shell reads like the terminal
-# and lock screen, but narrower than the regular width, so text takes less room.
-font_family = "MartianMono NF Cond"
 
 # Panels (launcher, control center, ...): frosted over niri's blur instead of
 # solid slabs, hairline outline, no drop shadows. Flat like everything else.
@@ -34,7 +31,7 @@ padding              = 8
 widget_spacing       = 8
 hover_highlight      = false
 capsule              = false
-font_weight          = 500
+font_weight          = 400
 
 start  = ["workspaces", "active_window"]
 center = ["clock"]
