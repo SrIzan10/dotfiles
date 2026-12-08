@@ -2,35 +2,67 @@
 polkit_agent = true
 corner_radius_scale = 0 # square corners everywhere
 popup_shadows = false
+# Condensed cut of the terminal font: the whole shell reads like the terminal
+# and lock screen, but narrower than the regular width, so text takes less room.
+font_family = "MartianMono NF Cond"
+
+# Panels (launcher, control center, ...): frosted over niri's blur instead of
+# solid slabs, hairline outline, no drop shadows. Flat like everything else.
+[shell.panel]
+transparency_mode = "glass"
+border_width      = 1.0
+shadow            = false
+
+[shell.launcher]
+compact = true                    # tighter rows, no subtitles
+show_app_origin_indicator = false
 
 # Flat, full-width strip glued to the top edge
 [bar.default]
 position             = "top"
 smart_auto_hide      = true # OLED: only show on empty workspaces
 reserve_space        = false # let windows use the full height when the bar hides
-thickness            = 26
-background_opacity   = 1.0
+thickness            = 24
+background_opacity   = 0.82 # frosted: niri blurs the wallpaper behind it
+compositor_blur      = true
 shadow               = false
 radius               = 0
 concave_edge_corners = false
 margin_ends          = 0
 margin_edge          = 0
 padding              = 8
-widget_spacing       = 10
+widget_spacing       = 8
 hover_highlight      = false
 capsule              = false
-font_weight          = 400
+font_weight          = 500
 
 start  = ["workspaces", "active_window"]
-center = []
-end    = ["tray", "keyboard_layout", "wallpaper", "power_profile", "network", "bluetooth", "volume", "battery", "clock"]
+center = ["clock"]
+end    = ["tray", "keyboard_layout", "wallpaper", "power_profile", "network", "bluetooth", "volume", "battery"]
 
 [widget.workspaces]
 style = "minimal" # plain numbers, no pills
 
+[widget.active_window]
+max_length = 420
+
+# Clock in the middle, date and time in one line.
 [widget.clock]
 format = "{:%a %d %b  %H:%M}"
 tooltip_format = "{:%A, %B %d, %Y}"
+
+# Glyph-only status icons: hover one to slide its value out.
+[widget.network]
+peek = true
+
+[widget.bluetooth]
+peek = true
+
+[widget.volume]
+peek = true
+
+[widget.keyboard_layout]
+show_glyph = false # fcitx's tray icon already marks it; the "US" text is enough
 
 [lockscreen]
 allow_empty_password = true # Enter on an empty field triggers face unlock (howdy)
