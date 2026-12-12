@@ -18,7 +18,7 @@ application/zip=peazip.desktop
 x-scheme-handler/jetbrains=jetbrainsd.desktop
 x-scheme-handler/discord-1216669957799018608=discord-1216669957799018608.desktop
 x-scheme-handler/novarum=novarum-url-handler.desktop
-application/pdf=helium.desktop
+application/pdf=ai.storyteller.pdfcraft.desktop
 
 [Added Associations]
 x-scheme-handler/mailto=userapp-Thunderbird-LQN8U3.desktop;
@@ -32,4 +32,4 @@ text/x-python3=dev.zed.Zed.desktop;
 audio/flac=mpv.desktop;
 application/x-compressed-tar=peazip.desktop;
 application/x-tar=peazip.desktop;
-application/pdf=zen.desktop;helium.desktop;
+application/pdf=zen.desktop;helium.desktop;ai.storyteller.pdfcraft.desktop;
