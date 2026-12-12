@@ -15,9 +15,27 @@
   <theme>
     <name>noctalia</name>
     <cornerRadius>0</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <!-- Retro mono titles; shape tweaks live in themerc-override -->
+    <font place="ActiveWindow"><name>MartianMono NF Cond</name><size>10</size><weight>bold</weight></font>
+    <font place="InactiveWindow"><name>MartianMono NF Cond</name><size>10</size></font>
+    <font place="MenuHeader"><name>MartianMono NF Cond</name><size>10</size><weight>bold</weight></font>
+    <font place="MenuItem"><name>MartianMono NF Cond</name><size>10</size></font>
+    <font place="OnScreenDisplay"><name>MartianMono NF Cond</name><size>10</size></font>
   </theme>
 
-  <desktops number="5" />
+  <!-- Named by digit so noctalia's bar shows 1..5 (unnamed ones become
+       "Workspace N", which the bar shortens to "W") -->
+  <desktops number="5">
+    <names>
+      <name>1</name>
+      <name>2</name>
+      <name>3</name>
+      <name>4</name>
+      <name>5</name>
+    </names>
+    <prefix>Workspace</prefix>
+  </desktops>
 
   <keyboard>
     <numlock>on</numlock>
@@ -108,5 +126,13 @@
     <!-- ─── Exit ─── -->
     <keybind key="C-A-Delete"><action name="Exit" /></keybind>
   </keyboard>
+
+  <!-- Same as KDE (~/.config/kcminputrc): flat profile, -0.4 speed for the mouse -->
+  <libinput>
+    <device category="non-touch">
+      <accelProfile>flat</accelProfile>
+      <pointerSpeed>-0.4</pointerSpeed>
+    </device>
+  </libinput>
 
 </labwc_config>

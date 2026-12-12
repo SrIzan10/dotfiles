@@ -1,0 +1,20 @@
+# Shape only: every color comes from noctalia's generated theme
+# (~/.local/share/themes/noctalia/openbox-3/themerc), so it follows the wallpaper.
+# Square corners stay (rc.xml); this makes the frame a bit chunkier and airier.
+
+# thicker, crisper frame
+border.width: 2
+
+# roomier titlebar, buttons spaced out instead of glued together
+window.titlebar.padding.width: 6
+window.titlebar.padding.height: 2
+window.button.width: 24
+window.button.height: 24
+window.button.spacing: 2
+window.button.hover.bg.corner-radius: 0
+
+# soft shadow to lift windows off the wallpaper (neutral black, not a theme color)
+window.active.shadow.size: 18
+window.inactive.shadow.size: 10
+window.active.shadow.color: #00000055
+window.inactive.shadow.color: #00000030

@@ -25,7 +25,7 @@ enabled = ["srizan/calendar"]
 
 [desktop_widgets]
 enabled      = true
-widget_order = ["calendar_main"]
+widget_order = ["calendar_main", "cava_desktop"]
 
 # Google-Calendar-style month grid (plugins/calendar). Flat and square like
 # the bar: no radius, no shadow, palette roles so it follows the wallpaper.
@@ -41,3 +41,26 @@ background_color     = "surface"
 background_opacity   = 0.85
 background_radius    = 0.0
 background_padding   = 12.0
+
+# Cava-style spectrum along the bottom of the desktop's screen (HDMI-A-1,
+# 1920x1080): wide strip of bars rising from the bottom, palette colours.
+# Hidden while nothing is playing.
+[desktop_widgets.widget.cava_desktop]
+type       = "audio_visualizer"
+output     = "HDMI-A-1"
+cx         = 960.0  # full width, flush with the bottom edge
+cy         = 1025.0
+box_width  = 1920.0
+box_height = 110.0
+rotation   = 0.0
+
+# No box behind it: just the bars on the wallpaper, like cava in a
+# transparent terminal. Primary fading to tertiary from the palette.
+[desktop_widgets.widget.cava_desktop.settings]
+background     = false
+bands          = 96
+mirrored       = false
+centered       = false
+show_when_idle = false
+color_1        = "primary"
+color_2        = "tertiary"

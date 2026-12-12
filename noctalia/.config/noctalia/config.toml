@@ -37,11 +37,32 @@ start  = ["workspaces", "active_window"]
 center = ["clock"]
 end    = ["tray", "keyboard_layout", "wallpaper", "power_profile", "network", "bluetooth", "volume", "battery"]
 
+# Desktop (IPS on HDMI-A-1, labwc): no burn-in to dodge, so the bar stays put
+# and windows make room for it.
+[bar.default.monitor.desktop]
+match           = "HDMI-A-1"
+smart_auto_hide = false
+auto_hide       = false
+reserve_space   = true
+# Window icons right after the workspaces: labwc floats windows and there's
+# no niri overview to find them. Icons only, so a few windows take no room.
+start           = ["workspaces", "taskbar", "active_window"]
+
+[widget.taskbar]
+show_running          = true
+group_by_workspace    = false
+only_active_workspace = true # one strip per workspace, like a classic taskbar
+show_active_indicator = true
+active_indicator_color = "primary"
+inactive_opacity      = 0.6
+item_spacing          = 4
+
 [widget.workspaces]
 style = "minimal" # plain numbers, no pills
 
 [widget.active_window]
 max_length = 420
+display    = "text_only" # the taskbar already shows the icon on the desktop
 
 # Clock in the middle, date and time in one line.
 [widget.clock]
@@ -97,6 +118,12 @@ output_path = "~/.config/strata/themes/noctalia.toml"
 [theme.templates.user.obsidian-brain]
 input_path  = "~/Documents/brain/_system/noctalia-template.css"
 output_path = "~/Documents/brain/.obsidian/snippets/noctalia.css"
+
+# Anki: palette as JSON, read (and watched) by the noctalia_theme add-on
+# in the anki package, which recolours the whole app from it.
+[theme.templates.user.anki]
+input_path  = "~/.config/noctalia/templates/anki-colors.json"
+output_path = "~/.cache/noctalia/anki-colors.json"
 
 # niri: focused-window border as a screen-wide primary -> tertiary gradient.
 # Output is gitignored and included (optional=true) at the end of config.kdl.
