@@ -1,0 +1,11 @@
+# Only applies inside the labwc session (KDE is unaffected).
+# Mirrors the environment block in niri's cfg/misc.kdl, minus the gtk Qt
+# theme: on the desktop, KDE owns Qt theming.
+XKB_DEFAULT_LAYOUT=us,es
+XCURSOR_THEME=capitaine-cursors
+XCURSOR_SIZE=24
+ELECTRON_OZONE_PLATFORM_HINT=auto
+QT_QPA_PLATFORM=wayland
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+XMODIFIERS=@im=fcitx
+QT_IM_MODULE=fcitx
