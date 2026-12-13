@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# Software brightness and night light for monitors without DDC/CI, done
+# through the gamma with gammastep (wlroots: labwc, niri).
+#
+#   gamma up [step]       brighter, step in % (default 5)
+#   gamma down [step]     dimmer
+#   gamma set <percent>   e.g. gamma set 70
+#   gamma nightlight      cycle night light: auto -> on -> off
+#   gamma nightlight <auto|on|off>
+#   gamma restore         reapply the saved state (run at login)
+#   gamma status
+#
+# Night light "auto" follows the sun where you are: gammastep fades from
+# DAY to NIGHT kelvin around sunset and back around sunrise, using the
+# location Noctalia already found (~/.cache/noctalia/location.json; read
+# locally, nothing is sent anywhere). It's reread on every change and login.
+#
+# Only one program can hold an output's gamma at a time, so this owns night
+# light and keeps Noctalia's own Night Light switched off.
+set -euo pipefail
+
+MIN=20 MAX=100 DAY=6500 NIGHT=4000
+
+state="${XDG_STATE_HOME:-$HOME/.local/state}/gamma"
+mkdir -p "$state"
+# Holding a key fires this many times: run one at a time.
+exec 9>"$state/lock"
+flock 9
+
+b=$(cat "$state/brightness" 2>/dev/null || echo 100)
+nl=$(cat "$state/nightlight" 2>/dev/null || echo auto)
+
+notify() { notify-send -a gamma -i weather-clear-night -h string:x-canonical-private-synchronous:gamma "$@" >/dev/null 2>&1 || true; }
+
+# "lat:lon" from Noctalia's location cache, or nothing.
+location() {
+    local f
+    for f in ~/.cache/noctalia/location.json ~/.cache/noctalia/location/geolocate.json; do
+        [[ -r $f ]] || continue
+        jq -er '"\(.latitude // .lat):\(.longitude // .lng)" | select(test("^-?[0-9.]+:-?[0-9.]+$"))' "$f" 2>/dev/null && return
+    done
+}
+
+case "${1:-status}" in
+    up)          b=$((b + ${2:-5})) ;;
+    down)        b=$((b - ${2:-5})) ;;
+    set)         b=${2:?usage: gamma set <percent>} ;;
+    nightlight)
+        case "${2:-cycle}" in
+            auto|on|off) nl=$2 ;;
+            cycle) case $nl in auto) nl=on ;; on) nl=off ;; *) nl=auto ;; esac ;;
+            *) echo "usage: gamma nightlight [auto|on|off]" >&2; exit 1 ;;
+        esac ;;
+    restore)     ;;
+    status)      echo "brightness ${b}%  nightlight $nl  location $(location >/dev/null && echo known || echo unknown)"; exit 0 ;;
+    *)           sed -n '5,12p' "$0" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac
+
+(( b < MIN )) && b=$MIN
+(( b > MAX )) && b=$MAX
+echo "$b" >"$state/brightness"
+echo "$nl" >"$state/nightlight"
+
+# Keep Noctalia's Night Light off so the gamma is free. At login, wait for it.
+for _ in $(seq 40); do
+    noctalia msg nightlight-disable >/dev/null 2>&1 && break
+    [[ ${1:-} == restore ]] || break
+    sleep 0.25
+done
+
+# gammastep can't change a running instance: replace it. The old one must be
+# gone first, or the new one can't take the gamma control.
+pkill -x -u "$UID" gammastep 2>/dev/null || true
+for _ in $(seq 50); do
+    pgrep -x -u "$UID" gammastep >/dev/null || break
+    sleep 0.02
+done
+
+bright=$(printf '%d.%02d' $((b / 100)) $((b % 100)))
+args=()
+if [[ $nl == auto ]]; then
+    if loc=$(location) && [[ -n $loc ]]; then
+        args=(-l "$loc" -t "$DAY:$NIGHT" -b "$bright:$bright")
+    else
+        notify "Night light" "No location yet (Noctalia hasn't found one), so it's off for now."
+        nl_effective=off
+    fi
+fi
+[[ $nl == on ]] && args=(-O "$NIGHT" -b "$bright")
+if [[ ${nl_effective:-$nl} == off ]] && (( b < 100 )); then
+    args=(-O "$DAY" -b "$bright")
+fi
+
+# Off and at 100%: run nothing, the screen is untouched.
+if (( ${#args[@]} )); then
+    setsid -f gammastep -m wayland -P -r "${args[@]}" >/dev/null 2>&1 9>&- # don't inherit the lock
+fi
+
+case ${1:-} in
+    up|down|set) noctalia msg brightness-osd "$b" >/dev/null 2>&1 || true ;;
+    nightlight)
+        case $nl in
+            auto) notify "Night light: automatic" "Warmer from sunset to sunrise" ;;
+            on)   notify "Night light: always on" "${NIGHT}K" ;;
+            off)  notify "Night light: off" ;;
+        esac ;;
+esac

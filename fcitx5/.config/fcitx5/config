@@ -1,0 +1,5 @@
+[Behavior]
+# Pop up the input method name when switching (Noctalia's layout OSD is off)
+ShowInputMethodInformation=True
+# But not on every focus change, or it'd pop up constantly
+ShowInputMethodInformationWhenFocusIn=False

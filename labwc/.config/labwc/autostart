@@ -1,3 +1,8 @@
 # Run once when labwc starts (sh). Same as niri's cfg/autostart.kdl.
 noctalia >/dev/null 2>&1 &
+# Software brightness (the monitor has no DDC/CI): reapply the last level.
+gamma restore &
 fcitx5 -d --replace >/dev/null 2>&1 &
+# Unlock KWallet with the login password SDDM's PAM already caught (Plasma
+# does this itself; other sessions have to start it).
+/usr/lib/pam_kwallet_init >/dev/null 2>&1 &

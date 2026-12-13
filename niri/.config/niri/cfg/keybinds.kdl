@@ -29,7 +29,7 @@ binds {
     Mod+Shift+XF86TouchpadOff                 hotkey-overlay-title="Claude Code in Directory" { spawn "foot" "/home/srizan/.config/niri/claude-fzf-dir.sh"; }
 
     // ─── Toggles ───
-    Mod+Ctrl+N                          hotkey-overlay-title="Toggle Night Light" { spawn-sh "noctalia msg nightlight-force-toggle"; }
+    Mod+Ctrl+N                          hotkey-overlay-title="Toggle Night Light" { spawn "gamma" "nightlight"; }
     Mod+Ctrl+I                          hotkey-overlay-title="Toggle Idle Inhibitor" { spawn-sh "noctalia msg caffeine-toggle"; }
     Mod+Ctrl+L                          hotkey-overlay-title="Lock Screen" { spawn-sh "noctalia msg session lock"; }
 
@@ -44,8 +44,10 @@ binds {
     XF86AudioPause                      allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
 
     // ─── Brightness Controls ───
-    XF86MonBrightnessUp                 allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
-    XF86MonBrightnessDown               allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+    XF86MonBrightnessUp                 allow-when-locked=true { spawn "gamma" "up"; }
+    XF86MonBrightnessDown               allow-when-locked=true { spawn "gamma" "down"; }
+    Mod+Ctrl+Up                         allow-when-locked=true { spawn "gamma" "up"; }
+    Mod+Ctrl+Down                       allow-when-locked=true { spawn "gamma" "down"; }
 
     // ─── Window Management ───
     Mod+W                               { close-window; }
@@ -129,7 +131,7 @@ binds {
     Mod+Shift+WheelScrollDown           { focus-column-right; }
     Mod+Shift+WheelScrollUp             { focus-column-left; }
 
-    // ─── Keyboard layout (us / es) ───
+    // ─── Keyboard layout (us / es / jp mozc) ───
     Mod+Shift+Space                     hotkey-overlay-title="Switch Keyboard Layout" { spawn "sh" "-c" "~/.config/niri/fcitx-toggle-layout.sh"; }
 
     // ─── Screenshots ───

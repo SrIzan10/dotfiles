@@ -82,6 +82,12 @@ peek = true
 [widget.keyboard_layout]
 show_glyph = false # fcitx's tray icon already marks it; the "US" text is enough
 
+# No layout OSD: fcitx flips the keymap on every focus change (closing a
+# window -> "Input Method", focusing a text field -> "US"), so it popped up
+# constantly. The bar widget still shows the current layout.
+[osd.kinds]
+keyboard_layout = false
+
 [lockscreen]
 allow_empty_password = true # Enter on an empty field triggers face unlock (howdy)
 

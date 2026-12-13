@@ -3,7 +3,7 @@
 Managed with GNU Stow. Each top-level folder is a package mirroring `$HOME`.
 
     cd ~/Development/dotfiles
-    stow -t ~ niri noctalia foot fish starship btop yazi gtk thunar qt mimeapps nvim micro ir-emitter bat lazygit fastfetch
+    stow -t ~ niri noctalia foot fish starship btop yazi gtk thunar qt mimeapps nvim micro ir-emitter bat lazygit fastfetch gamma fcitx5 wayland-ime
 
 Preview first with `stow -n -v -t ~ <packages>`.
 Remove a package with `stow -D -t ~ <package>`.
